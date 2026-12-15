@@ -1,0 +1,50 @@
+name: ci
+
+# One small job (about a minute). Public repositories run it for free.
+# While the repository is private it only runs if the repository variable
+# CI_ON_PRIVATE is "true", because private runs bill the account-wide Actions budget.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    if: ${{ !github.event.repository.private || vars.CI_ON_PRIVATE == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Static files are present
+        run: |
+          test -s index.html
+          test -s media/studio.mp4
+          test -s media/poster.jpg
+          grep -q '<title>' index.html
+
+      - name: Tests and page build
+        if: ${{ hashFiles('package.json') != '' }}
+        run: |
+          npm test
+          npm run build
+          test -s dist/index.html
+
+      - name: Sanity Studio type check
+        if: ${{ hashFiles('studio/package-lock.json') != '' }}
+        working-directory: studio
+        run: |
+          npm ci --no-audit --no-fund
+          npx tsc -p .
