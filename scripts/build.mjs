@@ -101,6 +101,7 @@ async function main() {
   await mkdir(dist, { recursive: true });
   await writeFile(path.join(dist, 'index.html'), html);
   await cp(path.join(root, 'media'), path.join(dist, 'media'), { recursive: true });
+  await cp(path.join(root, 'public'), dist, { recursive: true });
   console.log(`built dist/index.html from ${source} (${replaced} fields)`);
 }
 
