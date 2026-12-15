@@ -1,10 +1,10 @@
 {
   "_comment": "Fallback copy, identical to the live v7 page. The build uses it when Sanity is not configured or unreachable, and scripts/seed-sanity.mjs uploads it as the first version of the landingPage document.",
   "seo": {
-    "title": "Fifty-Three Minutes · Manual document work, automated and measured",
-    "description": "Fifty-Three Minutes times your team’s manual document work, automates it around the tools you already use, and times it again. We are building Process Studio, the system behind it. Start with a free two-day visit.",
+    "title": "Fifty-Three Minutes · Better processes, measured",
+    "description": "We spend two days with your team to find what slows one process down. You keep a written feasibility study, even if our advice is to leave things as they are.",
     "ogTitle": "Fifty-Three Minutes · Your hours back. Measured.",
-    "ogDescription": "Manual document work, automated and measured. We are building Process Studio: the system that finds the work worth automating, tests what AI should and shouldn’t do, and times the result."
+    "ogDescription": "Bring us one process. We’ll help you decide what to simplify, where automation or AI could help and what to leave alone."
   },
   "nav": {
     "howItWorks": "How it works",
@@ -13,38 +13,38 @@
     "bookingCta": "Book the two-day visit"
   },
   "hero": {
-    "headline": "Manual document work, automated and measured.",
-    "headlineEmphasis": "measured.",
-    "lede": "We sit next to your team, time the reading, re-typing and checking, build the automation around the tools you already use, and time it again.",
-    "fact": "At a major Dutch bank, a day’s work now takes 12 minutes.",
+    "headline": "Find the work worth changing. Prove it got better.",
+    "headlineEmphasis": "got better.",
+    "lede": "We follow one process with the people who run it. Together we test what could work better, from a simpler handover to automation or AI. If we make a change, we measure the difference.",
+    "fact": "At a major Dutch bank, a day’s document work now takes 12 minutes.",
     "factHighlight": "12 minutes",
     "secondaryCta": "See how it works"
   },
   "above": {
     "heading": "The work above ground",
     "headingEmphasis": "above ground",
-    "body": "Orders, invoices, statements. Every day someone reads them and types what they find into another system. It is real work, and it is where the hours go.",
+    "body": "Why check the same invoice twice? It looks like duplicate work until someone explains that only part of the order arrived. That second check could prevent an overpayment.",
     "hint": "Move the pointer through the grass and the leaves."
   },
   "below": {
     "heading": "The system underneath",
     "headingEmphasis": "underneath",
-    "body": "Below is Process Studio, the system we are building. It finds the work worth automating, tests what AI should and shouldn’t do, keeps the shortest route, and times it the whole way."
+    "body": "We’re building Process Studio to test ideas before you invest. In our invoice demo, Observer shows where the check happened twice. The team explains why. Could we put delivery details beside the invoice and keep the safeguard?"
   },
   "measured": {
     "heading": "Timed before and after",
     "beforeMinutes": 480,
     "afterMinutes": 12,
-    "source": "A day’s document work at a major Dutch bank, before and after. Figures anonymised.",
+    "source": "Time spent on the same document work at a major Dutch bank. Anonymised figures from one project.",
     "hint": "Click anywhere below ground to drop a document. The roots find it."
   },
   "horizon": {
-    "statement": "Above, people do the work only people can do. Below, the system carries the rest.",
+    "statement": "We believe technology should justify its existence through measurable improvements to the work people do.",
     "question": "What would you do with the time?"
   },
   "visit": {
     "heading": "Your hours back. Measured.",
-    "body": "A free two-day visit on site. A written feasibility study you keep. Then one process, at a fixed price, timed before and after."
+    "body": "We spend two days on site with your team, free of charge. You keep the written feasibility study, even if we recommend changing nothing. If you go ahead, we agree a fixed price for one improvement and measure the result."
   },
   "booking": {
     "submitLabel": "Book the two-day visit",
@@ -54,6 +54,6 @@
   },
   "footer": {
     "left": "Fifty-Three Minutes · Attila and Mohab",
-    "right": "European by default, and you choose."
+    "right": "Understand the work. Measure the difference."
   }
 }
