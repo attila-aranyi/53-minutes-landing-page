@@ -1,0 +1,59 @@
+{
+  "_comment": "Fallback copy, identical to the live v7 page. The build uses it when Sanity is not configured or unreachable, and scripts/seed-sanity.mjs uploads it as the first version of the landingPage document.",
+  "seo": {
+    "title": "Fifty-Three Minutes · Manual document work, automated and measured",
+    "description": "Fifty-Three Minutes times your team’s manual document work, automates it around the tools you already use, and times it again. We are building Process Studio, the system behind it. Start with a free two-day visit.",
+    "ogTitle": "Fifty-Three Minutes · Your hours back. Measured.",
+    "ogDescription": "Manual document work, automated and measured. We are building Process Studio: the system that finds the work worth automating, tests what AI should and shouldn’t do, and times the result."
+  },
+  "nav": {
+    "howItWorks": "How it works",
+    "processStudio": "Process Studio",
+    "results": "Results",
+    "bookingCta": "Book the two-day visit"
+  },
+  "hero": {
+    "headline": "Manual document work, automated and measured.",
+    "headlineEmphasis": "measured.",
+    "lede": "We sit next to your team, time the reading, re-typing and checking, build the automation around the tools you already use, and time it again.",
+    "fact": "At a major Dutch bank, a day’s work now takes 12 minutes.",
+    "factHighlight": "12 minutes",
+    "secondaryCta": "See how it works"
+  },
+  "above": {
+    "heading": "The work above ground",
+    "headingEmphasis": "above ground",
+    "body": "Orders, invoices, statements. Every day someone reads them and types what they find into another system. It is real work, and it is where the hours go.",
+    "hint": "Move the pointer through the grass and the leaves."
+  },
+  "below": {
+    "heading": "The system underneath",
+    "headingEmphasis": "underneath",
+    "body": "Below is Process Studio, the system we are building. It finds the work worth automating, tests what AI should and shouldn’t do, keeps the shortest route, and times it the whole way."
+  },
+  "measured": {
+    "heading": "Timed before and after",
+    "beforeMinutes": 480,
+    "afterMinutes": 12,
+    "source": "A day’s document work at a major Dutch bank, before and after. Figures anonymised.",
+    "hint": "Click anywhere below ground to drop a document. The roots find it."
+  },
+  "horizon": {
+    "statement": "Above, people do the work only people can do. Below, the system carries the rest.",
+    "question": "What would you do with the time?"
+  },
+  "visit": {
+    "heading": "Your hours back. Measured.",
+    "body": "A free two-day visit on site. A written feasibility study you keep. Then one process, at a fixed price, timed before and after."
+  },
+  "booking": {
+    "submitLabel": "Book the two-day visit",
+    "consent": "We use these details only to arrange the visit.",
+    "success": "Thank you. We have your request and will reply to agree the dates.",
+    "error": "That didn’t go through. Please try again in a minute."
+  },
+  "footer": {
+    "left": "Fifty-Three Minutes · Attila and Mohab",
+    "right": "European by default, and you choose."
+  }
+}

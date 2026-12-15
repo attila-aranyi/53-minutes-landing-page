@@ -1,0 +1,7 @@
+node_modules/
+dist/
+studio/node_modules/
+studio/dist/
+.env*
+!.env.example
+studio/.sanity/

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fifty-Three Minutes · Manual document work, automated and measured</title>
-<meta name="description" content="Fifty-Three Minutes times your team’s manual document work, automates it around the tools you already use, and times it again. We are building Process Studio, the system behind it. Start with a free two-day visit.">
+<title data-cms="seo.title">Fifty-Three Minutes · Manual document work, automated and measured</title>
+<meta name="description" data-cms-attr="content:seo.description" content="Fifty-Three Minutes times your team’s manual document work, automates it around the tools you already use, and times it again. We are building Process Studio, the system behind it. Start with a free two-day visit.">
 <meta name="theme-color" content="#0B211B">
 <meta property="og:site_name" content="Fifty-Three Minutes">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Fifty-Three Minutes · Your hours back. Measured.">
-<meta property="og:description" content="Manual document work, automated and measured. We are building Process Studio: the system that finds the work worth automating, tests what AI should and shouldn’t do, and times the result.">
+<meta property="og:title" data-cms-attr="content:seo.ogTitle" content="Fifty-Three Minutes · Your hours back. Measured.">
+<meta property="og:description" data-cms-attr="content:seo.ogDescription" content="Manual document work, automated and measured. We are building Process Studio: the system that finds the work worth automating, tests what AI should and shouldn’t do, and times the result.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A scroll-driven 3D landing page prototype for Fifty-Three Minutes. A field of pale grass sways and parts around the pointer; scrolling descends below ground where roots explore every route, prune to the shortest ones and carry extracted values up from documents. Deep green palette, serif headlines, a 53-of-60 ring on the horizon. Immersive WebGL website concept, digital garden.">
 <script>document.documentElement.classList.add('js')</script>
@@ -101,6 +101,22 @@ footer{position:relative;z-index:1;padding:28px max(5vw,16px) 36px;font-size:13p
 @media (max-width:600px){header{padding:14px 16px}.mark span{display:none}header .btn{padding:0 16px;font-size:14px}
   section{padding-top:96px}.right .inner{align-items:flex-start}p{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.enter,.statement span,.bar i{transition:none}#loader circle.arc{animation:none;stroke-dasharray:173.6 200}}
+.book{width:min(100%,640px);margin:30px auto 0;text-align:left}
+.book .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.book label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#cdd9d3}
+.book label i{font-style:normal;color:var(--margin)}
+.book .wide{grid-column:1/-1}
+.book input,.book textarea{font:16px/1.4 var(--sans);color:var(--mist);background:rgba(5,15,12,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:0;border-radius:10px;padding:12px 14px;box-shadow:inset 0 0 0 1px rgba(230,238,233,.18);min-height:44px;box-sizing:border-box;width:100%;resize:vertical}
+.book input:focus-visible,.book textarea:focus-visible,.book button:focus-visible{outline:2px solid var(--amber-hi);outline-offset:2px}
+.book input[aria-invalid="true"]{box-shadow:inset 0 0 0 1px var(--amber-hi)}
+.book .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.book .consent{font-size:13px;color:var(--margin);max-width:none;margin:16px 0 0;text-align:center}
+.book .row{margin-top:18px}
+.book button{border:0;cursor:pointer}
+.book button[disabled]{opacity:.6;cursor:progress}
+.book .status{min-height:1.4em;margin:14px auto 0;text-align:center;font-size:15px}
+.book.sent .fields,.book.sent .consent,.book.sent .row{display:none}
+@media (max-width:600px){.book .fields{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -109,16 +125,16 @@ footer{position:relative;z-index:1;padding:28px max(5vw,16px) 36px;font-size:13p
 <div id="scrim" aria-hidden="true"></div>
 <header>
   <a class="mark" href="#top" aria-label="Fifty-Three Minutes, home"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="none" stroke="#2A4A3F" stroke-width="2"/><circle cx="15" cy="15" r="12" fill="none" stroke="#E3A24C" stroke-width="2" stroke-dasharray="66.6 75.4" transform="rotate(-90 15 15)"/></svg><span>53′</span></a>
-  <nav class="links" aria-label="Sections"><a href="#above">How it works</a><a href="#below">Process Studio</a><a href="#measured">Results</a></nav>
-  <a class="btn primary" href="#visit">Book the two-day visit</a>
+  <nav class="links" aria-label="Sections"><a href="#above" data-cms="nav.howItWorks">How it works</a><a href="#below" data-cms="nav.processStudio">Process Studio</a><a href="#measured" data-cms="nav.results">Results</a></nav>
+  <a class="btn primary" href="#book" data-cms="nav.bookingCta">Book the two-day visit</a>
 </header>
 <main class="wrap">
   <section id="top">
     <div class="inner">
-      <h1 class="enter">Manual document work, automated and <em>measured.</em></h1>
-      <p class="lede enter d2">We sit next to your team, time the reading, re-typing and checking, build the automation around the tools you already use, and time it again.</p>
-      <p class="fact enter d2">At a major Dutch bank, a day’s work now takes <b>12 minutes</b>.</p>
-      <div class="row enter d3"><a class="btn primary" href="#visit">Book the two-day visit</a><a class="btn ghost" href="#above">See how it works</a></div>
+      <h1 class="enter" data-cms="hero.headline" data-cms-em="hero.headlineEmphasis">Manual document work, automated and <em>measured.</em></h1>
+      <p class="lede enter d2" data-cms="hero.lede">We sit next to your team, time the reading, re-typing and checking, build the automation around the tools you already use, and time it again.</p>
+      <p class="fact enter d2" data-cms="hero.fact" data-cms-b="hero.factHighlight">At a major Dutch bank, a day’s work now takes <b>12 minutes</b>.</p>
+      <div class="row enter d3"><a class="btn primary" href="#book" data-cms="nav.bookingCta">Book the two-day visit</a><a class="btn ghost" href="#above" data-cms="hero.secondaryCta">See how it works</a></div>
       <p class="fallback">This page draws a 3D garden. Your browser has WebGL turned off, so you see the text only.</p>
     </div>
   </section>
@@ -132,47 +148,60 @@ footer{position:relative;z-index:1;padding:28px max(5vw,16px) 36px;font-size:13p
         <button class="film-btn" id="filmBtn" type="button" aria-pressed="false"><span class="ic" aria-hidden="true"></span><span class="lb">Sound on</span></button>
       </figure>
       <div class="copy">
-      <h2>The work <em>above ground</em></h2>
-      <p>Orders, invoices, statements. Every day someone reads them and types what they find into another system. It is real work, and it is where the hours go.</p>
-      <p class="hint">Move the pointer through the grass and the leaves.</p>
+      <h2 data-cms="above.heading" data-cms-em="above.headingEmphasis">The work <em>above ground</em></h2>
+      <p data-cms="above.body">Orders, invoices, statements. Every day someone reads them and types what they find into another system. It is real work, and it is where the hours go.</p>
+      <p class="hint" data-cms="above.hint">Move the pointer through the grass and the leaves.</p>
       </div>
     </div>
   </section>
 
   <section id="below">
     <div class="inner">
-      <h2>The system <em>underneath</em></h2>
-      <p>Below is Process Studio, the system we are building. It finds the work worth automating, tests what AI should and shouldn’t do, keeps the shortest route, and times it the whole way.</p>
+      <h2 data-cms="below.heading" data-cms-em="below.headingEmphasis">The system <em>underneath</em></h2>
+      <p data-cms="below.body">Below is Process Studio, the system we are building. It finds the work worth automating, tests what AI should and shouldn’t do, keeps the shortest route, and times it the whole way.</p>
     </div>
   </section>
 
   <section id="measured" class="right">
     <div class="inner bottom">
-      <h2>Timed before and after</h2>
+      <h2 data-cms="measured.heading">Timed before and after</h2>
       <div class="bars" id="bars">
-        <div class="bar"><span>480′</span><i data-s="1"></i></div>
-        <div class="bar after"><span>12′</span><i data-s=".025" style="transform:scaleX(.025)"></i></div>
+        <div class="bar"><span data-cms-min="measured.beforeMinutes">480′</span><i data-s="1"></i></div>
+        <div class="bar after"><span data-cms-min="measured.afterMinutes">12′</span><i data-cms-ratio="measured" data-s=".025" style="transform:scaleX(.025)"></i></div>
       </div>
-      <p class="src">A day’s document work at a major Dutch bank, before and after. Figures anonymised.</p>
-      <p class="hint" id="clickhint">Click anywhere below ground to drop a document. The roots find it.</p>
+      <p class="src" data-cms="measured.source">A day’s document work at a major Dutch bank, before and after. Figures anonymised.</p>
+      <p class="hint" id="clickhint" data-cms="measured.hint">Click anywhere below ground to drop a document. The roots find it.</p>
     </div>
   </section>
 
   <section id="horizon" class="center">
     <div class="inner" style="margin:auto">
-      <p class="statement" id="statement">Above, people do the work only people can do. Below, the system carries the rest. What would you do with the time?</p>
+      <p class="statement" id="statement" data-q="What would you do with the time?">Above, people do the work only people can do. Below, the system carries the rest. What would you do with the time?</p>
     </div>
   </section>
 
   <section id="visit" class="center">
     <div class="inner">
-      <h2>Your hours back. Measured.</h2>
-      <p>A free two-day visit on site. A written feasibility study you keep. Then one process, at a fixed price, timed before and after.</p>
-      <div class="row" style="justify-content:center"><a class="btn primary" href="#visit">Book the two-day visit</a></div>
+      <h2 data-cms="visit.heading">Your hours back. Measured.</h2>
+      <p data-cms="visit.body">A free two-day visit on site. A written feasibility study you keep. Then one process, at a fixed price, timed before and after.</p>
+      <form class="book" id="book" action="/api/book" method="post" novalidate>
+        <div class="fields">
+          <label><span>Name</span><input name="name" autocomplete="name" required maxlength="120"></label>
+          <label><span>Work email</span><input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+          <label><span>Company</span><input name="company" autocomplete="organization" required maxlength="160"></label>
+          <label><span>Phone <i>(optional)</i></span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+          <label class="wide"><span>Which work takes the hours? <i>(optional)</i></span><textarea name="message" rows="3" maxlength="2000"></textarea></label>
+        </div>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+        <input type="hidden" name="t" value="">
+        <p class="consent" data-cms="booking.consent">We use these details only to arrange the visit.</p>
+        <div class="row" style="justify-content:center"><button class="btn primary" type="submit" data-cms="booking.submitLabel">Book the two-day visit</button></div>
+        <p class="status" role="status" aria-live="polite" data-ok="Thank you. We have your request and will reply to agree the dates." data-err="That didn’t go through. Please try again in a minute." data-cms-attr="data-ok:booking.success;data-err:booking.error"></p>
+      </form>
     </div>
   </section>
 </main>
-<footer><span>Fifty-Three Minutes · Attila and Mohab</span><span>European by default, and you choose.</span></footer>
+<footer><span data-cms="footer.left">Fifty-Three Minutes · Attila and Mohab</span><span data-cms="footer.right">European by default, and you choose.</span></footer>
 
 <script type="module">
 {
@@ -182,7 +211,7 @@ const small = innerWidth < 700 || matchMedia('(pointer: coarse)').matches;
 const Q = window.__quality || (small ? .22 : 1);
 
 const st = $('#statement');
-{ const ws = st.textContent.split(' '), qi = ws.indexOf('What'); st.innerHTML = ws.map((w, i) => '<span' + (qi >= 0 && i >= qi ? ' class="q"' : '') + '>' + w + '</span>').join(' '); }
+{ const ws = st.textContent.trim().split(/\s+/), qn = (st.dataset.q || '').trim().split(/\s+/).filter(Boolean).length, qi = qn ? ws.length - qn : -1; st.innerHTML = ws.map((w, i) => '<span' + (qi >= 0 && i >= qi ? ' class="q"' : '') + '>' + w + '</span>').join(' '); }
 const words = [...st.querySelectorAll('span')];
 
 { // the film plays muted while it is on screen; sound is the visitor's choice; reduced motion waits for a click
@@ -915,6 +944,34 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+}
+}
+</script>
+<script>
+// booking form: posts JSON to /api/book; without JS the form posts normally and the API redirects back
+{
+const f = document.getElementById('book');
+if (f) {
+  f.t.value = String(Date.now());
+  const status = f.querySelector('.status'), btn = f.querySelector('button[type=submit]');
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    let bad = null;
+    for (const el of f.querySelectorAll('input[required]')) {
+      const ok = el.value.trim() && (el.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
+      el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      if (!ok && !bad) bad = el;
+    }
+    if (bad) { bad.focus(); return; }
+    btn.disabled = true; status.textContent = '';
+    try {
+      const r = await fetch(f.action, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(f))) });
+      if (!r.ok) throw new Error(String(r.status));
+      f.classList.add('sent'); status.textContent = status.dataset.ok;
+    } catch (_) { status.textContent = status.dataset.err; btn.disabled = false; }
+  });
+  if (location.hash === '#booked') { f.classList.add('sent'); status.textContent = status.dataset.ok; }
 }
 }
 </script>
