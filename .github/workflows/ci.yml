@@ -33,7 +33,7 @@ jobs:
           test -s index.html
           test -s media/studio.mp4
           test -s media/poster.jpg
-          grep -q '<title>' index.html
+          grep -q '<title' index.html
 
       - name: Tests and page build
         if: ${{ hashFiles('package.json') != '' }}
