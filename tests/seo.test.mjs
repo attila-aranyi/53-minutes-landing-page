@@ -27,3 +27,17 @@ test('every icon and crawl file the head or robots.txt points to exists', async 
   assert.equal(manifest.icons.length, 2);
   assert.match(await readFile(new URL('../public/robots.txt', import.meta.url), 'utf8'), /Sitemap: https:\/\/fiftythreeminutes\.com\/sitemap\.xml/);
 });
+
+test('film watch page and video markup', async () => {
+  const film = await readFile(new URL('../public/film.html', import.meta.url), 'utf8');
+  const ld = JSON.parse(film.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  assert.equal(ld['@type'], 'VideoObject');
+  for (const k of ['name', 'description', 'thumbnailUrl', 'uploadDate', 'contentUrl', 'duration']) assert.ok(ld[k], k);
+  assert.ok(film.includes('<link rel="canonical" href="https://fiftythreeminutes.com/film">'));
+  assert.ok(film.includes('src="/media/studio.en.vtt"'));
+  const home = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  assert.ok(home['@graph'].some(n => n['@type'] === 'VideoObject'));
+  const vtt = await readFile(new URL('../media/studio.en.vtt', import.meta.url), 'utf8');
+  assert.ok(vtt.startsWith('WEBVTT'));
+  assert.match(await readFile(new URL('../public/sitemap.xml', import.meta.url), 'utf8'), /<loc>https:\/\/fiftythreeminutes\.com\/film<\/loc>/);
+});

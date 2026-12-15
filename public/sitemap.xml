@@ -1,4 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url><loc>https://fiftythreeminutes.com/</loc><lastmod>2026-12-15</lastmod></url>
+  <url>
+    <loc>https://fiftythreeminutes.com/film</loc><lastmod>2026-12-15</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://fiftythreeminutes.com/media/poster.jpg</video:thumbnail_loc>
+      <video:title>Fifty-Three Minutes: how we decide what to automate</video:title>
+      <video:description>How Fifty-Three Minutes decides what to automate, and the Process Studio we are building. Steps marked Planned · not built in the film are not built yet.</video:description>
+      <video:content_loc>https://fiftythreeminutes.com/media/studio.mp4</video:content_loc>
+      <video:duration>86</video:duration>
+      <video:publication_date>2026-12-12T20:00:00+00:00</video:publication_date>
+    </video:video>
+  </url>
 </urlset>
