@@ -12,6 +12,28 @@
           "value": "no-store"
         }
       ]
+    },
+    {
+      "source": "/(favicon.ico|favicon.svg|apple-touch-icon.png|icon-192.png|icon-512.png|og.png)",
+      "headers": [
+        {
+          "key": "cache-control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "fifty-three-minutes-landing.vercel.app"
+        }
+      ],
+      "destination": "https://fiftythreeminutes.com/:path*",
+      "permanent": true
     }
   ]
 }
