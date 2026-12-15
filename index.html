@@ -81,6 +81,9 @@ body::after{content:'';position:fixed;inset:-50%;z-index:4;pointer-events:none;o
 .film-btn:focus-visible{outline:2px solid var(--amber-hi);outline-offset:3px}
 .film-btn .ic{width:10px;height:10px;border-radius:50%;background:var(--cream);opacity:.9}
 .film-btn[aria-pressed="true"] .ic{background:var(--amber-hi)}
+.film-fs{left:auto;right:14px;width:44px;padding:0;justify-content:center}
+.film-fs svg{width:18px;height:18px;fill:none;stroke:var(--cream);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.film:fullscreen{border-radius:0;background:#000}.film:fullscreen video{object-fit:contain}
 @media (max-width:900px){#above .inner.split{grid-template-columns:1fr;align-items:start}#above .film{order:-1}}
 .statement{font:300 clamp(28px,3.4vw,46px)/1.2 var(--serif);max-width:24ch;text-wrap:balance;margin:0 auto}
 .statement span{opacity:.28;transition:opacity .5s}
@@ -142,10 +145,11 @@ footer{position:relative;z-index:1;padding:28px max(5vw,16px) 36px;font-size:13p
   <section id="above" class="right">
     <div class="inner bottom split">
       <figure class="film">
-        <video id="film" muted playsinline loop preload="metadata" poster="media/poster.jpg" aria-label="Film: how we decide what to automate, and the Process Studio we are building">
+        <video id="film" playsinline loop preload="metadata" poster="media/poster.jpg" aria-label="Film: how we decide what to automate, and the Process Studio we are building">
           <source src="media/studio.mp4" type="video/mp4">
         </video>
         <button class="film-btn" id="filmBtn" type="button" aria-pressed="false"><span class="ic" aria-hidden="true"></span><span class="lb">Sound on</span></button>
+        <button class="film-btn film-fs" id="filmFs" type="button" aria-label="Watch full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       </figure>
       <div class="copy">
       <h2 data-cms="above.heading" data-cms-em="above.headingEmphasis">The work <em>above ground</em></h2>
@@ -214,15 +218,34 @@ const st = $('#statement');
 { const ws = st.textContent.trim().split(/\s+/), qn = (st.dataset.q || '').trim().split(/\s+/).filter(Boolean).length, qi = qn ? ws.length - qn : -1; st.innerHTML = ws.map((w, i) => '<span' + (qi >= 0 && i >= qi ? ' class="q"' : '') + '>' + w + '</span>').join(' '); }
 const words = [...st.querySelectorAll('span')];
 
-{ // the film plays muted while it is on screen; sound is the visitor's choice; reduced motion waits for a click
-  const v = $('#film'), b = $('#filmBtn'), lb = b.querySelector('.lb'); let wanted = !reduce, sound = false;
-  const sync = () => { b.setAttribute('aria-pressed', String(sound)); lb.textContent = v.paused && !wanted ? 'Play film' : (sound ? 'Sound off' : 'Sound on'); };
+{ // The film plays with sound when it comes on screen. Browsers refuse sound until the visitor has
+  // interacted with the page, so in that case it starts muted and turns sound on (from the start) at the first click, tap or key.
+  const v = $('#film'), f = v.closest('.film'), b = $('#filmBtn'), fs = $('#filmFs'), lb = b.querySelector('.lb');
+  let wanted = !reduce, sound = true, heard = false, inView = false;
+  const sync = () => { const on = !v.muted; b.setAttribute('aria-pressed', String(on)); lb.textContent = v.paused && !wanted ? 'Play film' : (on ? 'Sound off' : 'Sound on'); };
+  const unmute = () => { if (!heard) { v.currentTime = 0; heard = true; } v.muted = false; };
+  const play = () => { v.muted = !sound;
+    v.play().catch(() => { v.muted = true; return v.play().catch(() => {}); }).finally(() => { if (!v.muted) heard = true; sync(); }); };
+  const unlock = e => { if (e.target.closest && e.target.closest('.film')) return; // the film's own buttons handle themselves
+    removeEventListener('pointerdown', unlock, true); removeEventListener('keydown', unlock, true);
+    if (sound && v.muted && wanted) { unmute(); if (inView) v.play().catch(() => {}); sync(); } };
+  addEventListener('pointerdown', unlock, true); addEventListener('keydown', unlock, true);
   b.addEventListener('click', () => {
-    if (v.paused) { wanted = true; sound = true; v.muted = false; v.play().catch(() => {}); }
-    else { sound = !sound; v.muted = !sound; }
+    if (v.paused) { wanted = true; sound = true; unmute(); v.play().catch(() => {}); }
+    else if (v.muted) { sound = true; unmute(); }
+    else { sound = false; v.muted = true; }
     sync();
   });
-  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && wanted) v.play().catch(() => {}); else v.pause(); sync(); }), { threshold: .35 }).observe(v);
+  fs.addEventListener('click', () => { wanted = true; sound = true; unmute(); v.play().catch(() => {});
+    const r = f.requestFullscreen ? f.requestFullscreen() : f.webkitRequestFullscreen ? f.webkitRequestFullscreen() : null;
+    if (!r && !f.webkitRequestFullscreen && v.webkitEnterFullscreen) v.webkitEnterFullscreen(); // iPhone: only the video itself can go full screen
+    if (r && r.catch) r.catch(() => v.webkitEnterFullscreen && v.webkitEnterFullscreen());
+    sync(); });
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  const onFs = () => { v.controls = fsEl() === f; if (!fsEl() && !inView) v.pause(); };
+  document.addEventListener('fullscreenchange', onFs); document.addEventListener('webkitfullscreenchange', onFs);
+  new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; if (inView && wanted) play(); else if (!fsEl()) { v.pause(); sync(); } }), { threshold: .35 }).observe(v);
+  v.addEventListener('volumechange', sync);
   if (reduce) lb.textContent = 'Play film';
 }
 let THREE;
