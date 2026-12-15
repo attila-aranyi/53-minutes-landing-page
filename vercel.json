@@ -35,5 +35,6 @@
       "destination": "https://fiftythreeminutes.com/:path*",
       "permanent": true
     }
-  ]
+  ],
+  "cleanUrls": true
 }

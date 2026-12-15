@@ -24,7 +24,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Fifty-Three Minutes: Find the work worth changing. Prove it got better.">
 <meta name="twitter:image" content="https://fiftythreeminutes.com/og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://fiftythreeminutes.com/#org", "name": "Fifty-Three Minutes", "url": "https://fiftythreeminutes.com/", "logo": "https://fiftythreeminutes.com/icon-512.png", "email": "hello@fiftythreeminutes.com", "areaServed": "NL", "knowsAbout": ["process improvement", "business process automation", "AI in operations"]}, {"@type": "WebSite", "@id": "https://fiftythreeminutes.com/#site", "url": "https://fiftythreeminutes.com/", "name": "Fifty-Three Minutes", "publisher": {"@id": "https://fiftythreeminutes.com/#org"}, "inLanguage": "en"}, {"@type": "Service", "name": "Two-day process visit and feasibility study", "provider": {"@id": "https://fiftythreeminutes.com/#org"}, "serviceType": "Process improvement", "description": "Two days on site with your team, free of charge. You keep a written feasibility study, even if we recommend changing nothing.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://fiftythreeminutes.com/#org", "name": "Fifty-Three Minutes", "url": "https://fiftythreeminutes.com/", "logo": "https://fiftythreeminutes.com/icon-512.png", "email": "hello@fiftythreeminutes.com", "areaServed": "NL", "knowsAbout": ["process improvement", "business process automation", "AI in operations"]}, {"@type": "WebSite", "@id": "https://fiftythreeminutes.com/#site", "url": "https://fiftythreeminutes.com/", "name": "Fifty-Three Minutes", "publisher": {"@id": "https://fiftythreeminutes.com/#org"}, "inLanguage": "en"}, {"@type": "Service", "name": "Two-day process visit and feasibility study", "provider": {"@id": "https://fiftythreeminutes.com/#org"}, "serviceType": "Process improvement", "description": "Two days on site with your team, free of charge. You keep a written feasibility study, even if we recommend changing nothing.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@context": "https://schema.org", "@type": "VideoObject", "@id": "https://fiftythreeminutes.com/film#video", "name": "Fifty-Three Minutes: how we decide what to automate", "description": "How Fifty-Three Minutes decides what to automate, and the Process Studio we are building. Steps marked “Planned · not built” in the film are not built yet.", "thumbnailUrl": ["https://fiftythreeminutes.com/media/poster.jpg"], "uploadDate": "2026-12-12T20:00:00+00:00", "duration": "PT1M26S", "contentUrl": "https://fiftythreeminutes.com/media/studio.mp4", "embedUrl": "https://fiftythreeminutes.com/film", "inLanguage": "en", "publisher": {"@id": "https://fiftythreeminutes.com/#org"}}]}</script>
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -160,6 +160,7 @@ footer{position:relative;z-index:1;padding:28px max(5vw,16px) 36px;font-size:13p
       <figure class="film">
         <video id="film" playsinline loop preload="metadata" poster="media/poster.jpg" aria-label="Film: how we decide what to automate, and the Process Studio we are building">
           <source src="media/studio.mp4" type="video/mp4">
+          <track kind="captions" src="media/studio.en.vtt" srclang="en" label="English">
         </video>
         <button class="film-btn" id="filmBtn" type="button" aria-pressed="false"><span class="ic" aria-hidden="true"></span><span class="lb">Sound on</span></button>
         <button class="film-btn film-fs" id="filmFs" type="button" aria-label="Watch full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -218,7 +219,7 @@ footer{position:relative;z-index:1;padding:28px max(5vw,16px) 36px;font-size:13p
     </div>
   </section>
 </main>
-<footer><span data-cms="footer.left">Fifty-Three Minutes · Attila and Mohab</span><span data-cms="footer.right">Understand the work. Measure the difference.</span></footer>
+<footer><span data-cms="footer.left">Fifty-Three Minutes · Attila and Mohab</span><span data-cms="footer.right">Understand the work. Measure the difference.</span><a href="/film">Watch the film</a></footer>
 
 <script type="module">
 {
