@@ -2,11 +2,16 @@
   "name": "fifty-three-minutes-landing",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test tests/*.test.mjs",
     "seed": "node scripts/seed-sanity.mjs",
     "dev": "node scripts/build.mjs && node scripts/dev-server.mjs"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
   }
 }
